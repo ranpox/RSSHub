@@ -23,6 +23,7 @@
     "installCommand": "npx --yes pnpm@12.21.0 install --frozen-lockfile",
     "buildCommand": "npm run vercel-build",
     "env": {
-        "NO_LOGFILES": "true"
+        "NO_LOGFILES": "true",
+        "NODE_OPTIONS": "--experimental-require-module"
     }
 }
