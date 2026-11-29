@@ -1,9 +1,9 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
-    "framework": "hono",
-    "outputDirectory": "src",
+    "framework": null,
+    "outputDirectory": "public",
     "functions": {
-        "src/server.mjs": {
+        "api/vercel.mjs": {
             "includeFiles": "node_modules/.pnpm/patchright-core@*/node_modules/patchright-core/**"
         }
     },
@@ -11,9 +11,15 @@
         {
             "source": "/favicon.ico",
             "destination": "/favicon.png"
+        },
+        {
+            "source": "/((?!favicon\\.png$|logo\\.(?:png|svg)$).*)",
+            "destination": "/api/vercel"
         }
     ],
     "github": {
         "silent": true
-    }
+    },
+    "installCommand": "npx --yes pnpm@12.21.0 install --frozen-lockfile",
+    "buildCommand": "npm run vercel-build"
 }
