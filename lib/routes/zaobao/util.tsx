@@ -17,7 +17,8 @@ export const logo = 'https://www.zaobao.com.sg/favicon.ico';
  * @returns 新闻标题以及新闻列表
  */
 export const parseList = async (
-    sectionUrl: string
+    sectionUrl: string,
+    realtimeSection?: 'china' | 'world'
 ): Promise<{
     title: string;
     resultList: Array<{
@@ -30,10 +31,13 @@ export const parseList = async (
         author?: Array<{ name: string; url?: string }>;
     }>;
 }> => {
-    const pageResponse = await ofetch.raw(baseUrl + sectionUrl);
+    const pageResponse = await ofetch.raw(new URL(sectionUrl, baseUrl).href);
     const $ = load(pageResponse._data);
     let data = $('.card-listing .card .content-header a');
-    if (data.length === 0) {
+    if (realtimeSection) {
+        const heading = $('h2 a').filter((_, anchor) => $(anchor).attr('href') === `/news/${realtimeSection}`);
+        data = heading.closest('div.card-header').parent().find('.timestamp-card a[href]');
+    } else if (data.length === 0) {
         // for HK version
         data = $('[data-testid="article-list"] article div div a.article-link');
     }

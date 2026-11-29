@@ -48,11 +48,14 @@ async function handler(ctx) {
             break;
     }
 
-    const { resultList } = await parseList(sectionLink);
+    // These legacy section URLs now redirect to the regular news pages.
+    const latestSection = section === 'world' || section === 'china' ? section : undefined;
+    const link = latestSection ? 'https://www.zaobao.com.sg/realtime' : baseUrl + sectionLink;
+    const { resultList } = await parseList(link, latestSection);
 
     return {
         title: `《联合早报》-${name}-即时`,
-        link: baseUrl + sectionLink,
+        link,
         description: '新加坡、中国、亚洲和国际的即时、评论、商业、体育、生活、科技与多媒体新闻，尽在联合早报。',
         image: logo,
         item: resultList,
